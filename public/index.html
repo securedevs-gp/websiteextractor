@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site Cloner</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='3' y='7' width='18' height='18' rx='4' fill='%232f5bea'/><rect x='11' y='3' width='18' height='18' rx='4' fill='none' stroke='%232f5bea' stroke-width='2.5'/></svg>">
+<link rel="stylesheet" href="/style.css">
+<script src="/vendor/jszip.min.js" defer></script>
+<script src="/vendor/beautifier.min.js" defer></script>
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Site Cloner</h1>
+    <p class="sub">Copy a website: every page, every image, font, video, stylesheet and script, plus its animations, scroll effects and hover effects as reusable CSS.</p>
+  </header>
+
+  <section class="panel">
+    <form id="form">
+      <input id="url" type="text" inputmode="url" placeholder="https://example.com" autocomplete="off" required autofocus>
+      <button id="go" type="submit">Clone</button>
+    </form>
+    <div class="opts">
+      <label>Pages
+        <select id="scope">
+          <option value="site" selected>Whole site</option>
+          <option value="page">This page only</option>
+        </select>
+      </label>
+      <label id="maxWrap">Up to <input id="max" type="number" min="1" max="1000" value="50"> pages</label>
+      <label><input type="checkbox" id="render" checked> Use a real browser <span class="hint">(needed for Framer, Webflow and React sites, and for recording animations)</span></label>
+      <label><input type="checkbox" id="recordAll"> Record scroll &amp; hover effects on every page <span class="hint">(slower; by default only the first page)</span></label>
+    </div>
+    <div id="keyBox" class="keybox" hidden>
+      <p>This deployment is password-protected. Enter its access key (the <code>ACCESS_KEY</code> set in Vercel):</p>
+      <div class="row"><input id="key" type="password" placeholder="Access key"><button id="saveKey" type="button">Save &amp; retry</button></div>
+    </div>
+    <p class="note">Only copy sites you own or have permission to copy.</p>
+  </section>
+
+  <section id="progress" class="panel" hidden>
+    <div class="prow">
+      <div><b id="pTitle">Cloning…</b> <span id="pStats" class="muted"></span></div>
+      <button id="stop" type="button" class="ghost small">Stop</button>
+    </div>
+    <div class="bar"><div id="pBar"></div></div>
+    <details open><summary>Activity</summary><div id="log"></div></details>
+  </section>
+
+  <section id="out"></section>
+</div>
+</body>
+</html>

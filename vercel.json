@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "",
+  "outputDirectory": "public",
+  "functions": {
+    "api/render.js": { "maxDuration": 300, "memory": 2048 },
+    "api/fetch.js": { "maxDuration": 60 }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "site-cloner",
+  "version": "1.0.0",
+  "description": "Clone any website: every page, every asset, and its animations (CSS, JavaScript, scroll and hover effects). Deploys to Vercel.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": "22.x"
+  },
+  "dependencies": {
+    "@sparticuz/chromium-min": "158.0.1",
+    "puppeteer-core": "26.1.0"
+  },
+  "license": "MIT"
+}
